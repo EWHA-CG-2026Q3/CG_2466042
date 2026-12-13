@@ -10,6 +10,7 @@ public class Final_Crosshair : MonoBehaviour
     [SerializeField] private Color color = Color.white;
 
     private bool showAim = false;
+    public bool IsAimVisible => showAim;
 
     void Update()
     {
