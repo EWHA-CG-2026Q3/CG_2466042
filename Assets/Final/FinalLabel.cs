@@ -12,6 +12,9 @@ public class FinalLabel : MonoBehaviour
     [SerializeField] string label = "코드 메시: 별 기둥";
     [SerializeField] Vector3 offset = new Vector3(0f, 1.5f, 0f);
 
+    // 라벨이 표시되는 최대 거리
+    [SerializeField] float maxDistance = 5f;
+
     static bool show = true;          // Game 뷰 이름표: 모든 이름표가 함께 씀
     static int lastToggleFrame = -1;  // 한 프레임에 한 번만 바뀌도록
 
@@ -31,6 +34,11 @@ public class FinalLabel : MonoBehaviour
         if (!show) return;
         Camera cam = Camera.main;
         if (cam == null) return;
+
+        // 카메라에서 멀리 있는 라벨은 표시하지 않음
+        float distance = Vector3.Distance(
+            cam.transform.position, transform.position);
+        if (distance > maxDistance) return;
 
         Vector3 p = cam.WorldToScreenPoint(transform.position + offset);
         if (p.z < 0f) return;  // 카메라 뒤에 있으면 그리지 않음
